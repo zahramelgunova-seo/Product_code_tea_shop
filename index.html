@@ -1,60 +1,444 @@
 <!doctype html>
-<html>
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Чай с травами — карточка товара</title>
-  <meta name="description" content="Пример карточки товара интернет-магазина чая в Казани. Демо-версия.">
+
+  <title>Чай «Горный» — демонстрационная карточка товара</title>
+  <meta
+    name="description"
+    content="Пример карточки листового чая. Демонстрационный проект, заказы не принимаются."
+  >
+
+  <style>
+    :root {
+      --ink: #24352e;
+      --muted: #6f7a72;
+      --paper: #f7f6f1;
+      --white: #fffefa;
+      --green: #355d45;
+      --green-dark: #284936;
+      --line: #e7e8df;
+      --sand: #e9dfc9;
+      --radius: 22px;
+      --shadow: 0 18px 50px rgba(39, 54, 43, .08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .demo-note {
+      padding: 10px 20px;
+      color: #5e5036;
+      background: #f0e7d4;
+      text-align: center;
+      font-size: 13px;
+      letter-spacing: .01em;
+    }
+
+    .site-header {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 24px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: .01em;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--green);
+      border-radius: 50%;
+      font-size: 19px;
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+    }
+
+    .breadcrumbs {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .breadcrumbs a {
+      text-decoration: none;
+    }
+
+    .product {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: clamp(32px, 6vw, 76px);
+      align-items: center;
+      padding: clamp(22px, 4vw, 48px);
+      background: var(--white);
+      border: 1px solid rgba(47, 68, 51, .06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .visual {
+      min-height: 430px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 40%, #f5efdf 0 24%, transparent 25%),
+        linear-gradient(145deg, #e8eee5, #f3ead8);
+      border-radius: 18px;
+    }
+
+    .visual::before,
+    .visual::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(53, 93, 69, .14);
+      border-radius: 50%;
+    }
+
+    .visual::before {
+      width: 310px;
+      height: 310px;
+    }
+
+    .visual::after {
+      width: 360px;
+      height: 360px;
+    }
+
+    .tea-pack {
+      position: relative;
+      z-index: 1;
+      width: 205px;
+      min-height: 286px;
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #f9f5e9;
+      text-align: center;
+      background: linear-gradient(150deg, #43694e, #263f31);
+      border: 5px solid #e8dec6;
+      border-radius: 14px 14px 24px 24px;
+      box-shadow: 0 24px 38px rgba(38, 63, 49, .24);
+      transform: rotate(-3deg);
+    }
+
+    .pack-top {
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.3);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .pack-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 29px;
+      line-height: 1.05;
+    }
+
+    .pack-bottom {
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    .visual-caption {
+      position: absolute;
+      z-index: 2;
+      right: 16px;
+      bottom: 14px;
+      color: #69756b;
+      font-size: 11px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.05;
+    }
+
+    .subtitle {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .description {
+      margin: 26px 0 0;
+      color: #4e5b52;
+    }
+
+    .details {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: #46564a;
+      font-size: 14px;
+    }
+
+    .details li::before {
+      content: "✓";
+      margin-right: 10px;
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .purchase {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .price-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .price {
+      display: block;
+      margin-top: 2px;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 22px;
+      color: white;
+      background: var(--green);
+      border: 0;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 650;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .button:hover {
+      background: var(--green-dark);
+      transform: translateY(-1px);
+    }
+
+    .button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #c18e43;
+      outline-offset: 4px;
+    }
+
+    .demo-caption {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer {
+      padding: 28px 24px 0;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 760px) {
+      .site-header {
+        padding: 18px 18px 12px;
+      }
+
+      .header-note {
+        max-width: 130px;
+        text-align: right;
+        font-size: 12px;
+      }
+
+      .page {
+        padding: 14px 16px 48px;
+      }
+
+      .product {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 16px;
+        border-radius: 18px;
+      }
+
+      .visual {
+        min-height: 330px;
+      }
+
+      .tea-pack {
+        transform: scale(.88) rotate(-3deg);
+      }
+
+      .purchase {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": "Зеленый чай с лавандой, 100 г",
-  "description": 
-    "Зелёный чай с лавандой — глоток спокойствия в конце дня 🌿
-      Нежный купаж: тонкий вкус зелёного чая и деликатные цветочные ноты лаванды. Без горечи, без искусственных ароматизаторов — только натуральные лепестки.
-      Заваривайте при 75–80 °C 2–3 минуты. Подходит для уютного вечера и семейного чаепития. Помогает расслабиться.
-      
-    Почему выбирают:
-      ✅ гармоничный баланс вкуса — лаванда не перебивает, а оттеняет чай;
-      ✅ эстетика в чашке — лепестки красиво раскрываются;
-      ✅ натуральный состав.
-      
-      Храните в герметичной упаковке в сухом тёмном месте.",
-  "image": [
-    "https://www.rupixel.ru/files/preview/960x1436/15431771316301yykraorm3qvqmcpfkmftnuot8ff4hisdhrsvdpvfbn1hefnuqxto8w6ucuh0ewb39oojg2rsvyg336dnipqy4jjqxmolotxq3wzp.jpg?type=free"
-  ],
-  "brand": {
-    "@type": "Brand",
-    "name": "Тестовый бренд Чайная лавка"
-  },
-  "offers": {
-    "@type": "Offer",
-    "url": "https://zahramelgunova-seo.github.io/Product_code_tea_shop/",
-    "priceCurrency": "RUB",
-    "price": "490" }
-}
-</script>
-  
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Чай листовой «Горный», 100 г",
+    "description": "Учебный пример карточки товара с вымышленным описанием.",
+    "brand": {
+      "@type": "Brand",
+      "name": "Чайная лавка"
+    },
+    "offers": {
+      "@type": "Offer",
+      "url": "https://ВАШ-ЛОГИН.github.io/tea-demo-shop/",
+      "priceCurrency": "RUB",
+      "price": "490",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
 </head>
+
 <body>
-  <main>
-    <p><strong>Демонстрационный проект</strong></p>
+  <div class="demo-note">
+    Демонстрационный проект · Магазин не принимает заказы
+  </div>
 
-    <h1> Зеленый чай с лавандой, 100 г</h1>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Чайная лавка — магазин чая в Казани. Демо-версия.">
+      <span class="brand-mark" aria-hidden="true">Ч</span>
+      <span>Чайная лавка</span>
+    </a>
+    <span class="header-note">Интернет-магазин чая в Казани</span>
+  </header>
 
-    <img
-      src="https://www.rupixel.ru/files/preview/960x1436/15431771316301yykraorm3qvqmcpfkmftnuot8ff4hisdhrsvdpvfbn1hefnuqxto8w6ucuh0ewb39oojg2rsvyg336dnipqy4jjqxmolotxq3wzp.jpg?type=free"
-      alt="Зеленый чай чашка с веточкой лаванды"
-      width="500"
-    >
+  <main class="page">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="#">Каталог</a> <span aria-hidden="true">/</span>
+      <span>Листовой чай</span>
+    </nav>
 
-    <p>Пример карточки товара с вымышленным описанием.</p>
-    <p>Бренд: Чайная лавка — демонстрационный бренд.</p>
-    <p>Цена: 490 ₽.</p>
-    <p>Описание товара</p>
-    
+    <article class="product">
+      <div class="visual" role="img" aria-label="Демонстрационная упаковка чая «Горный»">
+        <div class="tea-pack" aria-hidden="true">
+          <div class="pack-top">Чайная лавка</div>
+          <div class="pack-name">Горный<br>чай</div>
+          <div class="pack-bottom">ЛИСТОВОЙ · 100 Г</div>
+        </div>
+        <span class="visual-caption">Иллюстрация для учебного проекта</span>
+      </div>
+
+      <div class="product-info">
+        <p class="eyebrow">Листовой чай · 100 г</p>
+        <h1>Чай «Горный»</h1>
+        <p class="subtitle">Демонстрационная карточка товара</p>
+
+        <p class="description">
+          Зелёный чай с лавандой — глоток спокойствия в конце дня 🌿
+          Нежный купаж: тонкий вкус зелёного чая и деликатные цветочные ноты лаванды. Без горечи, без искусственных ароматизаторов — только натуральные лепестки.
+          Заваривайте при 75–80 °C 2–3 минуты — раскроются мягкие травяные оттенки. Идеально для уютного вечера: помогает расслабиться и замедлиться.
+          Почему выбирают:
+          ✅ гармоничный баланс вкуса — лаванда не перебивает, а оттеняет чай;
+          ✅ эстетика в чашке — лепестки красиво раскрываются;
+          ✅ натуральный состав.
+          
+          Храните в герметичной упаковке в сухом тёмном месте.
+        </p>
+
+        <ul class="details">
+          <li>Демонстрационный бренд</li>
+          <li>Макет упаковки создан для портфолио</li>
+          <li>Заказы и оплата не подключены</li>
+        </ul>
+
+        <div class="purchase">
+          <div>
+            <span class="price-label">Цена</span>
+            <span class="price">490 ₽</span>
+          </div>
+          <a class="button" href="#demo-info">Посмотреть демо</a>
+        </div>
+
+        <p class="demo-caption" id="demo-info">
+          Цена и наличие приведены только для демонстрации разметки Product.
+        </p>
+      </div>
+    </article>
+
+    <footer class="footer">
+      Демонстрационная страница для SEO-портфолио. SEO-специалист Захра Мельгунова.
+    </footer>
   </main>
 </body>
 </html>
